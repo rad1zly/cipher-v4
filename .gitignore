@@ -1,0 +1,7 @@
+*.o
+*.a
+*.so
+*.pyc
+__pycache__/
+.env
+.DS_Store
