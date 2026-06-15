@@ -1,0 +1,25 @@
+2026-06-08T14:32:01 [INFO] dirsync internal starting up (pid=1284, uid=999)
+2026-06-08T14:32:01 [INFO] bound to /var/run/dirsync.sock (mode 0660)
+2026-06-08T14:32:01 [INFO] loaded 47 contacts from /var/lib/dirsync/contacts.db
+2026-06-08T14:32:15 [INFO] SYNC from service-acct (host=batch-04.internal, contacts=3)
+2026-06-08T14:32:16 [INFO] sync complete in 1.2s (3 inserted, 0 updated, 0 deleted)
+2026-06-08T15:01:23 [WARN] sync failure: contact "ops-team" has invalid email format
+2026-06-08T15:01:24 [INFO] rolling back transaction
+2026-06-08T15:01:24 [INFO] sync complete in 0.1s (0 changes)
+2026-06-08T17:45:02 [INFO] SYNC from service-acct (host=batch-04.internal, contacts=12)
+2026-06-08T17:45:04 [INFO] sync complete in 2.1s (12 inserted, 0 updated, 0 deleted)
+2026-06-09T09:14:55 [INFO] dirsync internal starting up (pid=1284, uid=999)
+2026-06-09T09:14:55 [INFO] bound to /var/run/dirsync.sock (mode 0660)
+2026-06-09T09:14:55 [INFO] loaded 47 contacts from /var/lib/dirsync/contacts.db
+2026-06-09T10:22:18 [INFO] SYNC from service-acct (host=batch-04.internal, contacts=3)
+2026-06-09T10:22:19 [INFO] sync complete in 1.3s (3 inserted, 0 updated, 0 deleted)
+2026-06-09T14:08:41 [INFO] SYNC from service-acct (host=batch-04.internal, contacts=8)
+2026-06-09T14:08:43 [INFO] sync complete in 1.8s (5 inserted, 2 updated, 1 deleted)
+2026-06-09T16:55:12 [INFO] rotation: archived 3120 log lines to dirsync.log.1
+2026-06-09T17:01:33 [INFO] SYNC from service-acct (host=batch-04.internal, contacts=2)
+2026-06-09T17:01:34 [INFO] sync complete in 0.4s (2 inserted, 0 updated, 0 deleted)
+2026-06-10T05:01:11 [INFO] dirsync internal starting up (pid=1284, uid=999)
+2026-06-10T05:01:11 [INFO] bound to /var/run/dirsync.sock (mode 0660)
+2026-06-10T05:01:11 [INFO] loaded 47 contacts from /var/lib/dirsync/contacts.db
+2026-06-10T05:30:00 [INFO] SYNC from service-acct (host=batch-04.internal, contacts=4)
+2026-06-10T05:30:01 [INFO] sync complete in 0.9s (4 inserted, 0 updated, 0 deleted)

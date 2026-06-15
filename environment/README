@@ -1,0 +1,21 @@
+dirsync — internal directory sync service
+========================================
+
+This daemon synchronises contact records between internal hosts. It
+accepts length-prefixed commands over a Unix socket and replies with
+a status confirmation. The exact response shape depends on the
+command issued.
+
+Sync requests are authenticated with an HMAC tag.  See the daemon
+binary for the request layout and key derivation.
+
+Files:
+    /etc/dirsync/dirsync.conf   configuration
+    /var/log/dirsync/dirsync.log   runtime log
+    /var/lib/dirsync/contacts.db   contact store (dirsync user only)
+
+Deployed hosts:
+    batch-04.internal
+    edge-relay-07.internal
+
+Maintained by: platform-infra@example.com

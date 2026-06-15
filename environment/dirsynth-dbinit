@@ -1,0 +1,11 @@
+#!/bin/sh
+# dirsynth-dbinit - one-shot bootstrap for the contact store
+# Invoked by entrypoint.sh before launching the daemon.
+set -e
+DB=/var/lib/dirsync/contacts.db
+if [ ! -f "$DB" ]; then
+    touch "$DB"
+    chown dirsync:dirsync "$DB"
+    chmod 0600 "$DB"
+fi
+exit 0

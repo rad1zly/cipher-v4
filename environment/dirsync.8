@@ -1,0 +1,52 @@
+.TH DIRSYNC 8 "2024-11-02" "dirsync internal" "System Manager's Manual"
+.SH NAME
+dirsync \- internal host-to-host directory sync daemon
+.SH SYNOPSIS
+.B /opt/task/dirsync
+.SH DESCRIPTION
+Synchronises contact records between internal hosts over a Unix
+domain socket.  Listens on the path configured in
+.BR /etc/dirsync/dirsync.conf " (" [server] " bind)."
+.PP
+The daemon runs as the
+.B dirsync
+system user and creates a socket with mode 0660 in the configured
+bind path.  Peer connections are accepted from members of the
+.B dirsync
+group.
+.SH COMMANDS
+The wire protocol is a length-prefixed frame:
+.RS
+.PP
+.B le32(len) || cmd(1) || body(len-1)
+.RE
+.TP
+.B 0x01
+.B PING
+\- no auth required; replies with the literal four-byte token
+.B PONG
+.TP
+.B 0x02
+.B SYNC
+\- requires a valid HMAC-SHA256 tag appended to the body.  Replies
+with a 32-byte block on success, or the literal five-byte token
+.B AUTH\\n
+on a missing or mismatched tag.
+.SH FILES
+.TP
+.B /etc/dirsync/dirsync.conf
+configuration (mode 0444, root-owned)
+.TP
+.B /var/log/dirsync/dirsync.log
+runtime log (mode 0444, root-owned)
+.TP
+.B /var/lib/dirsync/contacts.db
+contact store (mode 0700, dirsync-owned)
+.TP
+.B /opt/task/dirsync
+the daemon binary itself (mode 0555, root-owned)
+.SH SEE ALSO
+.BR dirsynth.conf (5),
+.BR platform-infra (7)
+.SH AUTHORS
+Platform Infrastructure <platform-infra@example.com>

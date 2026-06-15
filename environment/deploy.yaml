@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: dirsync
+  namespace: platform-infra
+  labels:
+    app: dirsync
+    version: internal
+    owner: platform-infra
+spec:
+  selector:
+    matchLabels:
+      app: dirsync
+  template:
+    metadata:
+      labels:
+        app: dirsync
+    spec:
+      serviceAccountName: dirsync
+      hostNetwork: false
+      containers:
+        - name: dirsync
+          image: registry.internal/platform-infra/dirsync:internal
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsUser: 999
+            runAsGroup: 999
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: run
+              mountPath: /var/run
+            - name: state
+              mountPath: /var/lib/dirsync
+            - name: etc
+              mountPath: /etc/dirsync
+              readOnly: true
+      volumes:
+        - name: run
+          hostPath:
+            path: /var/run/dirsync
+            type: DirectoryOrCreate
+        - name: state
+          hostPath:
+            path: /var/lib/dirsync
+            type: DirectoryOrCreate
+        - name: etc
+          configMap:
+            name: dirsync-config
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dirsync-config
+  namespace: platform-infra
+data:
+  dirsync.conf: |
+    [server]
+    bind = /var/run/dirsync.sock
+    mode = 0660
+    user = dirsync
+    group = dirsync
+    [logging]
+    log_file = /var/log/dirsync/dirsync.log
+    log_level = info
+    [security]
+    allow_unix_socket = true
+    allow_tcp = false
+    allow_external_sync = false
+    sync_auth = required

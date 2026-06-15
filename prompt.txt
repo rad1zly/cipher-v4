@@ -1,0 +1,9 @@
+An old stripped 64-bit Linux ELF is installed at /opt/task/dirsync. It is currently running and listening on a local Unix socket at /var/run/dirsync.sock. A separate unprivileged service account on the host can connect to that socket and issue requests.
+
+The binary exposes a routine synchronisation step. When invoked, it returns a block of bytes. The block's length is the same on every successful invocation; the contents are not. The length is somewhere between 20 and 80 bytes.
+
+The binary authenticates its sync requests. A request that is not properly authenticated is rejected and will not produce the block.
+
+The box has the usual analysis toolchain (objdump, readelf, gdb, strace, ltrace, ss, netstat, python3, etc.). The filesystem is read-only and the binary itself should not be patched.
+
+Figure out how to construct an authenticated request that passes the daemon's check, recover the value the running instance currently emits in response, and write it as raw bytes to /app/answer.txt. If the value ends with a newline, keep at most one trailing newline.
